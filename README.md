@@ -1,98 +1,286 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# ClassTrack
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+ClassTrack is a full-stack classroom activity and attendance management application built with **Flutter** and **NestJS**. It helps teachers and administrators manage users, courses, student enrollments, class routines, course content, and attendance records.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+> **Repository:** [SanjidaShorna/Tracking-Classroon-Activities](https://github.com/SanjidaShorna/Tracking-Classroon-Activities)
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Firebase email/password authentication
+- Student registration and profile management
+- Course creation and management
+- Student enrollment management
+- Class routine management
+- Course-content organization
+- Attendance recording and attendance summaries
+- Light and dark themes
+- Responsive Flutter interface for Android, iOS, web, Windows, Linux, and macOS
+- NestJS REST API with Swagger documentation
+- PostgreSQL database integration through TypeORM
+- Docker-based PostgreSQL setup
+- Request validation and linting support
 
-## Project setup
+## Screenshots
 
-```bash
-$ npm install
+Screenshots will make it easier to preview the application. Add application captures to `assets/screenshots/` and place them here:
+
+### Dashboard
+
+<!-- ![Dashboard](assets/screenshots/dashboard.png) -->
+
+### Course Management
+
+<!-- ![Courses](assets/screenshots/courses.png) -->
+
+### Attendance
+
+<!-- ![Attendance](assets/screenshots/attendance.png) -->
+
+### Student Management
+
+<!-- ![Students](assets/screenshots/students.png) -->
+
+### Dark Mode
+
+<!-- ![Dark mode](assets/screenshots/dark-mode.png) -->
+
+## Tech Stack
+
+### Mobile and desktop client
+
+- Flutter
+- Dart
+- Provider for state management
+- Firebase Authentication
+- Cloud Firestore
+- HTTP package
+- Shared Preferences
+- `intl`
+- `flutter_dotenv`
+
+### Backend
+
+- NestJS
+- TypeScript
+- REST APIs
+- TypeORM
+- PostgreSQL
+- Passport and JWT dependencies
+- bcrypt
+- Swagger
+- `class-validator`
+- `class-transformer`
+
+### Development and tooling
+
+- Docker and Docker Compose
+- Jest
+- Supertest
+- ESLint
+- Prettier
+- Flutter Lints
+
+## Application Architecture
+
+```text
+Flutter client
+      |
+      | HTTP requests
+      v
+NestJS REST API
+      |
+      v
+Controllers and validation
+      |
+      v
+Services and business logic
+      |
+      v
+TypeORM repositories
+      |
+      v
+PostgreSQL
 ```
 
-## Compile and run the project
+The frontend separates concerns into providers, models, services, reusable widgets, and feature screens. The backend is organized into modules for users, courses, students, enrollments, and attendance.
 
-```bash
-# development
-$ npm run start
+## Project Structure
 
-# watch mode
-$ npm run start:dev
+```text
+lib/
+├── core/         # Constants and shared application configuration
+├── models/       # Application data models
+├── providers/    # Provider-based state management
+├── screens/      # Login, dashboard, courses, students, routines, and attendance UI
+├── services/     # API and Firebase service integrations
+└── widgets/      # Reusable interface components
 
-# production mode
-$ npm run start:prod
+src/
+├── attendance/   # Attendance controllers, services, DTOs, and entities
+├── common/       # Shared backend utilities
+├── config/       # Environment and database configuration
+├── courses/      # Course module
+├── enrollments/  # Enrollment module
+├── students/     # Student module
+└── users/        # User module
 ```
 
-## Run tests
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK 3.9 or newer
+- Dart SDK 3.9 or newer
+- Node.js and npm
+- Docker and Docker Compose
+- PostgreSQL, if not using Docker
+- A Firebase project for authentication
+
+### 1. Clone the repository
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/SanjidaShorna/Tracking-Classroon-Activities.git
+cd Tracking-Classroon-Activities
 ```
 
-## Deployment
+### 2. Start PostgreSQL
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+The repository includes a Docker Compose configuration that creates a PostgreSQL database on port `5433`:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run docker:db
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Stop the database with:
 
-## Resources
+```bash
+npm run docker:db:down
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Default database values:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```text
+Database: classtrack_db
+Username: classtrack_user
+Password: classtrack_password
+Host port: 5433
+```
 
-## Support
+For a deployed or public environment, replace these development credentials and do not commit real secrets.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 3. Configure the backend
 
-## Stay in touch
+Copy `.env.example` to `.env` and update the values:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+cp .env.example .env
+```
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5433
+DB_USERNAME=classtrack_user
+DB_PASSWORD=classtrack_password
+DB_DATABASE=classtrack_db
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRATION=7d
+NODE_ENV=development
+```
+
+Install dependencies and start the backend:
+
+```bash
+npm install
+npm run start:dev
+```
+
+The API runs on `http://localhost:3000` by default.
+
+### 4. Configure Firebase
+
+Create a Firebase project, enable the required authentication provider, and configure the Flutter app using Firebase. The repository includes a generated `lib/firebase_options.dart` file; update or regenerate it if you use a different Firebase project.
+
+### 5. Start the Flutter application
+
+```bash
+flutter pub get
+flutter run
+```
+
+Use `flutter run -d chrome` for the web target or select an available Android, iOS, Windows, macOS, or Linux device.
+
+## API Documentation
+
+Swagger is available when the NestJS server is running:
+
+```text
+http://localhost:3000/api
+```
+
+The API includes Swagger bearer authentication support and global request validation.
+
+## Testing
+
+### Backend tests
+
+```bash
+npm run test
+npm run test:e2e
+npm run test:cov
+```
+
+### Flutter tests
+
+```bash
+flutter test
+```
+
+Test coverage should be expanded for authentication, course, enrollment, and attendance workflows as the project grows.
+
+## Engineering Highlights
+
+- Modular full-stack architecture
+- Separation of Flutter UI, state, models, and services
+- Provider-based application state management
+- Firebase authentication with sign-in, registration, sign-out, and password reset flows
+- REST API with dedicated NestJS feature modules
+- PostgreSQL and TypeORM integration
+- Docker Compose for a reproducible local database
+- Swagger/OpenAPI documentation
+- DTO-based API validation
+- JWT and bcrypt dependencies for authentication support
+- Cross-platform Flutter support
+- Light and dark theme modes
+
+## Possible Improvements
+
+- Add CI/CD workflows for automated analysis and tests
+- Add unit, integration, and widget-test coverage
+- Add end-to-end deployment for the backend and Flutter web application
+- Add role-based access control for teachers and students
+- Add an attendance analytics dashboard
+- Add calendar and notification integrations
+- Improve API error handling and centralized logging
+- Restrict CORS origins for production
+- Move database schema synchronization away from runtime and use migrations
+- Add Firebase configuration instructions for each supported platform
+- Add screenshots and a demo video
+
+## Security Notes
+
+- Do not commit `.env` files or production credentials.
+- Replace the default JWT secret and database password before deployment.
+- Restrict CORS origins in production.
+- Use environment-specific Firebase configuration and secure database access.
+- A production deployment should use managed secrets and database migrations rather than TypeORM synchronization.
+
+## Author
+
+**Sanjida Shorna**
+
+- GitHub: [@SanjidaShorna](https://github.com/SanjidaShorna)
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Add an appropriate `LICENSE` file before declaring a license for this repository.
