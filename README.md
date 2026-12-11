@@ -162,7 +162,7 @@ Default database values:
 ```text
 Database: classtrack_db
 Username: classtrack_user
-Password: classtrack_password
+Password: set DB_PASSWORD in `.env`
 Host port: 5433
 ```
 
@@ -181,9 +181,9 @@ PORT=3000
 DB_HOST=localhost
 DB_PORT=5433
 DB_USERNAME=classtrack_user
-DB_PASSWORD=classtrack_password
+DB_PASSWORD=replace-with-a-strong-database-password
 DB_DATABASE=classtrack_db
-JWT_SECRET=replace-with-a-long-random-secret
+JWT_SECRET=replace-with-a-long-random-jwt-secret
 JWT_EXPIRATION=7d
 NODE_ENV=development
 ```

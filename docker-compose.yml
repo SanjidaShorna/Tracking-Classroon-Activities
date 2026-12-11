@@ -3,9 +3,9 @@ services:
     image: postgres:15-alpine
     container_name: classtrack-postgres
     environment:
-      POSTGRES_USER: classtrack_user
-      POSTGRES_PASSWORD: classtrack_password
-      POSTGRES_DB: classtrack_db
+      POSTGRES_USER: ${DB_USERNAME:?set DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE:?set DB_DATABASE}
     ports:
       - "5433:5432"
     volumes:
