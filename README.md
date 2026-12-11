@@ -22,7 +22,6 @@ ClassTrack is a full-stack classroom activity and attendance management applicat
 
 ## Screenshots
 
-Screenshots will make it easier to preview the application. Add application captures to `assets/screenshots/` and place them here:
 
 ### Dashboard
 
